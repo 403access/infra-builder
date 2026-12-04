@@ -40,5 +40,12 @@ export default defineConfig({
       timeout: 60_000,
       env: { VITE_API_URL: 'http://localhost:3001' },
     },
+    {
+      command: 'bun run ../../scripts/build-and-serve-site.ts',
+      url: 'http://localhost:4175/infra-builder/',
+      reuseExistingServer: !process.env.CI,
+      timeout: 180_000,
+      env: { BASE_PATH: '/infra-builder/' },
+    },
   ],
 });
