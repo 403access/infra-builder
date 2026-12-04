@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { ExternalLink, Github, KeyRound, Terminal } from 'lucide-react';
-import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@infra-builder/ui';
+import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle, ThemeToggle } from '@infra-builder/ui';
 import { api } from '../lib/api';
 import { PageHeader } from '../components/PageHeader';
 
@@ -38,6 +38,22 @@ export function SettingsPage() {
             <p>Live instances execute read-only Docker commands over SSH and require an explicit per-instance opt-in.</p>
             <p>Secret properties are stored in the local SQLite database. Use a platform secret manager for production.</p>
             <p>Do not expose this API to the internet without an authenticating reverse proxy.</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Appearance</CardTitle>
+            <CardDescription>Switch between the dark console and the light workspace.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-center justify-between rounded-md border border-border px-3 py-2">
+              <div>
+                <p className="text-sm font-medium">Color theme</p>
+                <p className="text-[11px] text-muted-foreground">Your choice is stored locally and applied to the console.</p>
+              </div>
+              <ThemeToggle className="border border-border" />
+            </div>
           </CardContent>
         </Card>
 

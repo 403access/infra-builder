@@ -17,7 +17,7 @@ import {
   Workflow,
   Zap,
 } from 'lucide-react';
-import { Badge, Button, cn } from '@infra-builder/ui';
+import { Badge, Button, ThemeToggle, cn } from '@infra-builder/ui';
 
 const repoUrl = 'https://github.com/403access/infra-builder';
 const docsUrl = `${import.meta.env.BASE_URL}docs/`;
@@ -234,7 +234,8 @@ export function App() {
             <a href="#workflow" className="hover:text-foreground">Workflow</a>
             <a href={docsUrl} className="hover:text-foreground">Docs</a>
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <ThemeToggle />
             <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
               <a href={repoUrl} target="_blank" rel="noreferrer">
                 <Github className="h-3.5 w-3.5" /> GitHub
@@ -390,13 +391,13 @@ export function App() {
                 ))}
               </ul>
             </div>
-            <div className="overflow-hidden rounded-xl border border-border bg-[#070b12]">
+            <div className="overflow-hidden rounded-xl border border-border bg-slate-100 dark:bg-[#070b12]">
               <div className="flex items-center gap-2 border-b border-border bg-card/60 px-3 py-2">
                 <Terminal className="h-3.5 w-3.5 text-muted-foreground" />
                 <span className="text-[11px] text-muted-foreground">docker-compose.yml</span>
                 <Badge variant="success" className="ml-auto">compiled</Badge>
               </div>
-              <pre className="overflow-x-auto p-4 font-mono text-[10px] leading-relaxed text-slate-300 sm:text-[11px]">{`services:
+              <pre className="overflow-x-auto p-4 font-mono text-[10px] leading-relaxed text-slate-700 dark:text-slate-300 sm:text-[11px]">{`services:
   api:
     image: ghcr.io/acme/api:1.4.2
     restart: unless-stopped
@@ -475,7 +476,7 @@ volumes:
               <Badge variant="outline" className="mb-3">Quick start</Badge>
               <h2 className="text-2xl font-semibold tracking-tight">Up and running in under two minutes.</h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Bun installs everything, SQLite needs no setup, and the seeded Acme workspace is ready to simulate and compile.
+                Bun installs everything, SQLite needs no setup, and the seeded Acme and IT Works workspaces are ready to simulate and compile.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <Button asChild>
@@ -486,12 +487,12 @@ volumes:
                 </Button>
               </div>
             </div>
-            <div className="overflow-hidden rounded-xl border border-border bg-[#070b12]">
+            <div className="overflow-hidden rounded-xl border border-border bg-slate-100 dark:bg-[#070b12]">
               <div className="flex items-center justify-between border-b border-border px-3 py-2">
                 <span className="font-mono text-[10px] text-muted-foreground">terminal</span>
                 <Badge variant="outline">bun 1.2+</Badge>
               </div>
-              <pre className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-slate-300">{`git clone https://github.com/403access/infra-builder.git
+              <pre className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-slate-700 dark:text-slate-300">{`git clone https://github.com/403access/infra-builder.git
 cd infra-builder
 bun install
 bun run db:migrate
@@ -521,7 +522,7 @@ bun run dev
         </section>
       </main>
 
-      <footer className="border-t border-border bg-black/20">
+      <footer className="border-t border-border bg-muted/30">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <div className="flex items-center gap-2">

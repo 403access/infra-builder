@@ -8,7 +8,7 @@ const EMPTY: LogLine[] = [];
 
 const levelColors: Record<string, string> = {
   debug: 'text-muted-foreground',
-  info: 'text-sky-400',
+  info: 'text-sky-600 dark:text-sky-400',
   warn: 'text-warning',
   error: 'text-danger',
 };
@@ -46,7 +46,7 @@ export function LogTerminal({ instanceId, services }: { instanceId: string; serv
   };
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-[#070b12]">
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-slate-50 dark:bg-[#070b12]">
       <div className="flex flex-wrap items-center gap-2 border-b border-border bg-card/60 px-3 py-2">
         <select
           aria-label="Filter by service"
@@ -87,7 +87,7 @@ export function LogTerminal({ instanceId, services }: { instanceId: string; serv
           <p className="p-4 text-center text-xs text-muted-foreground">Waiting for log lines…</p>
         ) : (
           filtered.map((line) => (
-            <div key={line.id} className="flex gap-2 rounded px-1 py-0.5 hover:bg-white/[0.03]">
+            <div key={line.id} className="flex gap-2 rounded px-1 py-0.5 hover:bg-black/[0.03] dark:hover:bg-white/[0.03]">
               <span className="shrink-0 text-muted-foreground/60">{line.timestamp.slice(11, 23)}</span>
               <span className={cn('w-16 shrink-0 uppercase', levelColors[line.level])}>{line.level}</span>
               <span className="w-24 shrink-0 truncate text-primary/80">{line.service}</span>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,12 +7,27 @@
       name="description"
       content="Infra Builder is a plugin-driven canvas for designing, simulating, compiling, operating and auditing infrastructure."
     />
-    <meta name="theme-color" content="#060b13" />
+    <meta name="theme-color" content="#f8fafc" />
     <meta property="og:title" content="Infra Builder" />
     <meta property="og:description" content="Design infrastructure visually. Simulate it. Compile it. Operate it. Audit it." />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>Infra Builder — plugin-driven infrastructure canvas</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('infra-builder-theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          var root = document.documentElement;
+          root.classList.toggle('dark', theme === 'dark');
+          root.classList.toggle('light', theme === 'light');
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+        } catch (error) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

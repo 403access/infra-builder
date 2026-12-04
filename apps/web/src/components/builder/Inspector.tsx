@@ -195,7 +195,7 @@ export function Inspector({ definitions, diagnostics }: InspectorProps) {
                   ) : diagnostic.severity === 'warning' ? (
                     <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" />
                   ) : (
-                    <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" />
+                    <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-400" />
                   )}
                   <div>
                     <p className="font-medium">{diagnostic.message}</p>
