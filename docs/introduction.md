@@ -61,7 +61,8 @@ Two demo workspaces are seeded. **Acme Commerce Platform** includes nginx, an AP
 4. **Simulate** to get a readiness score, diagnostics and a timeline.
 5. **Compile** and inspect `docker-compose.yml`, nginx/Loki config, `.env`, backup scripts and systemd timers.
 6. **Register an instance** and watch SSE health/logs; run guarded actions.
-7. **Audit** project topology and system facts; fix findings with remediation hints.
+7. **Discover** the deployed host over SSH and diff containers, images, ports, networks and volumes against the canvas.
+8. **Audit** project topology and system facts; fix findings with remediation hints.
 
 ## Architecture
 
@@ -88,7 +89,7 @@ Bun · TypeScript · React · TanStack Query · Zustand · React Flow · Drizzle
 ## Continue reading
 
 - [Project definition](./project-definition.md) — vision, personas, scope and decisions.
-- [Roadmap](./roadmap.md) — five delivered phases and future work.
+- [Roadmap](./roadmap.md) — six delivered phases and future work.
 - [Product specification](./product-specification.md) — requirements, screens and acceptance criteria.
 - [Technical specification](./technical-specification.md) — architecture, APIs, data model and security.
 - [Plugin SDK](./plugin-sdk.md) — extend every part of the platform.

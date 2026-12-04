@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # High-Level Roadmap
 
-The roadmap is organized into five high-level items. Each item is delivered on its own branch behind a pull request, and each sub-item is an atomic commit. Every phase ends with green unit, integration and (where relevant) end-to-end tests.
+The roadmap is organized into six high-level items. Each item is delivered on its own branch behind a pull request, and each sub-item is an atomic commit. Every phase ends with green unit, integration and (where relevant) end-to-end tests.
 
 ```mermaid
 flowchart LR
@@ -12,6 +12,7 @@ flowchart LR
   B --> C[3. Operations Console<br/>& Realtime]
   C --> D[4. Backups, System Info<br/>& Audits]
   D --> E[5. Marketing, Docs<br/>& Release]
+  E --> F[6. Discovery<br/>& Drift]
 ```
 
 ## Status overview
@@ -23,6 +24,7 @@ flowchart LR
 | 3 | Operations Console & Realtime | ✅ Complete | [#3](https://github.com/403access/infra-builder/pull/3) | [Roadmap](./roadmaps/03-operations-console.md) |
 | 4 | Backups, System Info & Audits | ✅ Complete | [#4](https://github.com/403access/infra-builder/pull/4) | [Roadmap](./roadmaps/04-backup-audit.md) |
 | 5 | Marketing, Documentation & Release | ✅ Complete | [#5](https://github.com/403access/infra-builder/pull/5) | [Roadmap](./roadmaps/05-marketing-docs-release.md) |
+| 6 | Discovery & Drift | ✅ Complete | [#7](https://github.com/403access/infra-builder/pull/7) | [Roadmap](./roadmaps/06-discovery-drift.md) |
 
 _Pull request numbers are filled in during delivery. The canonical history is in Git._
 
@@ -102,6 +104,20 @@ _Pull request numbers are filled in during delivery. The canonical history is in
 
 **Exit criteria:** `main` is green in CI; Pages deployment serves marketing and docs; all roadmap docs reflect shipped reality.
 
+## Phase 6 — Discovery & Drift
+
+**Goal:** prove that what is deployed matches what was designed.
+
+- Read-only discovery of a Docker host over SSH (`docker ps`, `docker network ls`, `docker volume ls`).
+- Connect from the builder without pre-registering an instance, or run discovery from an existing instance.
+- Match containers to Compose services via `com.docker.compose.*` labels with name-prefix fallbacks.
+- Diff inventory: missing services, undeclared containers, image tag/repository drift, unexpected state, published-port drift, and missing networks/volumes.
+- Weighted drift score, severity-ranked changes, configured-versus-observed evidence and remediation hints.
+- Persist discovery reports per project and instance; browse report history in the UI.
+- Deterministic simulated discovery so the IT Works demo works offline.
+
+**Exit criteria:** a user can point the builder at `172.18.52.11`, see the actual containers and a reviewable diff, and re-run discovery to track changes over time.
+
 ## Delivery rules
 
 1. One branch per high-level item: `feat/01-foundation`, `feat/02-builder`, …
@@ -115,7 +131,7 @@ _Pull request numbers are filled in during delivery. The canonical history is in
 - Kubernetes and Terraform compiler plugins.
 - Multi-user auth, RBAC and team workspaces.
 - Blueprint import/export and a plugin marketplace.
-- Drift detection between graph and live instance.
+- Drift remediation: generate a plan from the diff and apply it through the guarded runner.
 - Restore verification automation (restic `check` + sample restore).
 - Collaboration (CRDT) and comment threads on the canvas.
 - Cloud cost provider plugins and budget alerts.

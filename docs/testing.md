@@ -38,6 +38,7 @@ Fake plugins exercise the registry, compiler, simulator and audit engine.
 - compiler plugin isolation
 - readiness, resources and cost
 - audit scoring, dedupe, rule failure isolation
+- configured-service derivation, Compose name normalisation, drift classification and scoring
 
 ### Plugins
 
@@ -70,6 +71,7 @@ Covered:
 - simulated and SSH runners, docker `ps` parsing, exec timeouts
 - system information collectors and audit runs with facts
 - backup providers, policies, run history
+- discovery: Docker output parsing, SSH command shape, persisted simulated reports, target validation
 - seeded demo simulation/compilation with all plugins
 
 ### Web (`apps/web/src/test`)
@@ -90,6 +92,7 @@ Playwright starts the API with a persistent E2E database and the Vite dev server
 | `operations.spec.ts` | register instance → SSE health → SSE logs → container restart → confirmed stop → activity |
 | `audits.spec.ts` | run audit with system facts → severity filters → history |
 | `backups.spec.ts` | providers + policies → run backup → history |
+| `drift.spec.ts` | seeded instance → run discovery → score/differences; builder Discover dialog pre-fills the server |
 | `marketing.spec.ts` | landing page content and docs links |
 | `docs.spec.ts` | docs render with navigation |
 
