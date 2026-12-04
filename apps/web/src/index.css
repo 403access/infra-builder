@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 5%;
+    --foreground: 210 30% 96%;
+    --card: 222 40% 8%;
+    --card-foreground: 210 30% 96%;
+    --popover: 222 44% 7%;
+    --popover-foreground: 210 30% 96%;
+    --primary: 199 89% 55%;
+    --primary-foreground: 222 47% 6%;
+    --secondary: 217 33% 15%;
+    --secondary-foreground: 210 30% 96%;
+    --muted: 217 33% 13%;
+    --muted-foreground: 215 20% 58%;
+    --accent: 217 33% 16%;
+    --accent-foreground: 210 30% 96%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 30% 96%;
+    --border: 217 33% 16%;
+    --input: 217 33% 20%;
+    --ring: 199 89% 55%;
+    --success: 152 69% 45%;
+    --warning: 38 92% 55%;
+    --danger: 0 72% 58%;
+    --radius: 0.65rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+    border: 2px solid hsl(var(--background));
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .panel-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+}
+
+/* React Flow theming */
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__controls {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+}
+.react-flow__controls-button {
+  background: hsl(var(--card));
+  border-bottom: 1px solid hsl(var(--border));
+  color: hsl(var(--foreground));
+  fill: currentColor;
+}
+.react-flow__controls-button:hover {
+  background: hsl(var(--accent));
+}
+.react-flow__minimap {
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+}
+.react-flow__edge-path {
+  stroke-width: 1.6;
+}
+.react-flow__handle {
+  width: 9px;
+  height: 9px;
+  background: hsl(var(--card));
+  border: 2px solid hsl(var(--primary));
+}
+.react-flow__handle:hover {
+  background: hsl(var(--primary));
+}
+.react-flow__node.selected .infra-node {
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 1px hsl(var(--primary)), 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+.react-flow__node {
+  font-size: 12px;
+}

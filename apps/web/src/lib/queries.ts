@@ -1,0 +1,103 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { CreateProjectInput, SaveGraphInput, UpdateProjectInput } from '@infra-builder/api-client';
+import { api } from './api';
+
+export const queryKeys = {
+  projects: ['projects'] as const,
+  project: (id: string) => ['projects', id] as const,
+  plugins: ['plugins'] as const,
+  compilations: (id: string) => ['projects', id, 'compilations'] as const,
+  instances: (projectId?: string) => ['instances', projectId ?? 'all'] as const,
+  instance: (id: string) => ['instances', id] as const,
+  activity: (instanceId?: string) => ['activity', instanceId ?? 'all'] as const,
+  audits: (projectId: string) => ['audits', projectId] as const,
+  audit: (runId: string) => ['audit', runId] as const,
+  backups: (projectId: string) => ['backups', projectId] as const,
+};
+
+export function useProjects() {
+  return useQuery({
+    queryKey: queryKeys.projects,
+    queryFn: async () => (await api.listProjects()).projects,
+  });
+}
+
+export function useProject(id: string | undefined) {
+  return useQuery({
+    queryKey: queryKeys.project(id ?? ''),
+    queryFn: () => api.getProject(id!),
+    enabled: Boolean(id),
+  });
+}
+
+export function usePlugins() {
+  return useQuery({
+    queryKey: queryKeys.plugins,
+    queryFn: async () => (await api.plugins()).plugins,
+    staleTime: 30_000,
+  });
+}
+
+export function useCreateProject() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreateProjectInput) => api.createProject(input),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.projects }),
+  });
+}
+
+export function useUpdateProject() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: UpdateProjectInput }) => api.updateProject(id, input),
+    onSuccess: (project) => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.projects });
+      queryClient.invalidateQueries({ queryKey: queryKeys.project(project.id) });
+    },
+  });
+}
+
+export function useDeleteProject() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api.deleteProject(id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.projects }),
+  });
+}
+
+export function useSaveGraph(projectId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: SaveGraphInput) => api.saveGraph(projectId, input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.projects });
+      queryClient.invalidateQueries({ queryKey: queryKeys.project(projectId) });
+    },
+  });
+}
+
+export function useSimulate(projectId: string) {
+  return useMutation({ mutationFn: () => api.simulate(projectId) });
+}
+
+export function useCompile(projectId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.compile(projectId),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.compilations(projectId) }),
+  });
+}
+
+export function useCompilations(projectId: string) {
+  return useQuery({
+    queryKey: queryKeys.compilations(projectId),
+    queryFn: async () => (await api.listCompilations(projectId)).compilations,
+  });
+}
+
+export function useInstances(projectId?: string) {
+  return useQuery({
+    queryKey: queryKeys.instances(projectId),
+    queryFn: async () => (await api.listInstances(projectId)).instances,
+  });
+}
