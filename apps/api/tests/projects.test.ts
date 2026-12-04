@@ -213,12 +213,36 @@ describe('api projects', () => {
     app.close();
   });
 
-  test('exposes the seeded demo workspace', async () => {
+  test('exposes both seeded demo workspaces', async () => {
     const app = createApp({ databasePath: ':memory:', seed: true, artifactDir });
     const list = await call<{ projects: { name: string; nodeCount: number }[] }>(app, '/api/projects');
-    expect(list.body.projects).toHaveLength(1);
+    expect(list.body.projects).toHaveLength(2);
     expect(list.body.projects[0]?.name).toBe('Acme Commerce Platform');
     expect(list.body.projects[0]?.nodeCount).toBe(10);
+    const itWorks = list.body.projects.find((project) => project.name === 'IT Works - Dev Infrastructure');
+    expect(itWorks?.nodeCount).toBe(16);
+    app.close();
+  });
+
+  test('simulates and compiles the IT Works demo', async () => {
+    const app = createApp({ databasePath: ':memory:', seed: true, artifactDir });
+    const simulated = await call<{
+      ok: boolean;
+      summary: { readiness: number; errors: number; warnings: number };
+    }>(app, '/api/projects/proj_itw_dev/simulate', { method: 'POST' });
+    expect(simulated.body.ok).toBe(true);
+    expect(simulated.body.summary.errors).toBe(0);
+    expect(simulated.body.summary.warnings).toBe(3);
+    expect(simulated.body.summary.readiness).toBeGreaterThanOrEqual(80);
+
+    const compiled = await call<{ ok: boolean; files: { path: string }[] }>(
+      app,
+      '/api/projects/proj_itw_dev/compile',
+      { method: 'POST' },
+    );
+    expect(compiled.body.ok).toBe(true);
+    expect(compiled.body.files.map((file) => file.path)).toContain('docker-compose.yml');
+    expect(compiled.body.files.map((file) => file.path)).toContain('nginx/nginx.conf');
     app.close();
   });
 });

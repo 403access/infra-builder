@@ -17,7 +17,7 @@ if (command === 'reset') {
 } else if (command === 'seed') {
   const { db } = initializeDatabase(path);
   const result = seedDemo(db);
-  console.log(result.seeded ? `Seeded demo project at ${path}` : 'Database already contains projects; seed skipped.');
+  console.log(result.seeded ? `Seeded demo workspaces at ${path}` : 'Demo workspaces already present; seed skipped.');
 } else {
   console.error(`Unknown command "${command}". Use migrate, seed or reset.`);
   process.exit(1);

@@ -71,7 +71,7 @@ bun run dev
 | Marketing (optional) | `bun run dev:marketing` → http://localhost:5174 |
 | Docs (optional) | `bun run dev:docs` → http://localhost:3000/docs/ |
 
-The seeded “Acme Commerce Platform” includes nginx, API, worker, Postgres, Redis, Loki, rsync and restic. Simulate it (90% readiness), compile ten artifacts, then open the seeded instances or run an audit.
+Two workspaces are seeded. **Acme Commerce Platform** is the production-style demo: nginx, API, worker, Postgres, Redis, Loki, rsync and restic. Simulate it (90% readiness), compile ten artifacts, then open the seeded instances or run an audit. **IT Works - Dev Infrastructure** models the real single-server development platform (Coolify, Gitea, Uptime Kuma, Portainer, Verdaccio, infra diagram and nightly backups) from the IT Works infra runbook.
 
 ## Tests
 

@@ -1,4 +1,6 @@
+import { eq } from 'drizzle-orm';
 import type { AppDatabase } from './client';
+import { seedItWorksDev } from './seed-itworks';
 import {
   activity,
   auditFindings,
@@ -173,11 +175,24 @@ const EDGES = [
 ];
 
 /**
- * Seeds a realistic demo workspace. Safe to call repeatedly.
+ * Seeds the demo workspaces (Acme Commerce Platform and IT Works Dev
+ * Infrastructure). Idempotent per project, so an existing database receives
+ * the newer demo without touching the old one.
  */
 export function seedDemo(db: AppDatabase): { seeded: boolean } {
-  const existing = db.select({ id: projects.id }).from(projects).all();
-  if (existing.length > 0) return { seeded: false };
+  const seededAcme = seedAcme(db);
+  const seededItWorks = seedItWorksDev(db);
+  seedPlugins(db);
+  return { seeded: seededAcme || seededItWorks };
+}
+
+function seedAcme(db: AppDatabase): boolean {
+  const existing = db
+    .select({ id: projects.id })
+    .from(projects)
+    .where(eq(projects.id, 'proj_acme'))
+    .get();
+  if (existing) return false;
 
   db.insert(projects)
     .values({
@@ -231,15 +246,6 @@ export function seedDemo(db: AppDatabase): { seeded: boolean } {
       edgesJson: JSON.stringify(EDGES),
       createdAt: NOW,
     })
-    .run();
-
-  db.insert(plugins)
-    .values([
-      { id: 'docker-compose', enabled: true, source: 'builtin', configJson: '{}', updatedAt: NOW },
-      { id: 'backup', enabled: true, source: 'builtin', configJson: '{}', updatedAt: NOW },
-      { id: 'system-info', enabled: true, source: 'builtin', configJson: '{}', updatedAt: NOW },
-      { id: 'audit', enabled: true, source: 'builtin', configJson: '{}', updatedAt: NOW },
-    ])
     .run();
 
   db.insert(instances)
@@ -440,5 +446,17 @@ export function seedDemo(db: AppDatabase): { seeded: boolean } {
     ])
     .run();
 
-  return { seeded: true };
+  return true;
+}
+
+function seedPlugins(db: AppDatabase) {
+  db.insert(plugins)
+    .values([
+      { id: 'docker-compose', enabled: true, source: 'builtin', configJson: '{}', updatedAt: NOW },
+      { id: 'backup', enabled: true, source: 'builtin', configJson: '{}', updatedAt: NOW },
+      { id: 'system-info', enabled: true, source: 'builtin', configJson: '{}', updatedAt: NOW },
+      { id: 'audit', enabled: true, source: 'builtin', configJson: '{}', updatedAt: NOW },
+    ])
+    .onConflictDoNothing()
+    .run();
 }

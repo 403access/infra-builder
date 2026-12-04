@@ -51,7 +51,7 @@ bun run dev
 | Documentation | `bun run dev:docs` → http://localhost:3000/docs/ |
 | Marketing site | `bun run dev:marketing` → http://localhost:5174 |
 
-The demo workspace (“Acme Commerce Platform”) includes nginx, an API, a worker, PostgreSQL, Redis, Loki, rsync and restic. It compiles to a complete Compose bundle without configuration.
+Two demo workspaces are seeded. **Acme Commerce Platform** includes nginx, an API, a worker, PostgreSQL, Redis, Loki, rsync and restic; it compiles to a complete Compose bundle without configuration. **IT Works - Dev Infrastructure** models a single Ubuntu development server running Coolify, Gitea, Uptime Kuma, Portainer, Verdaccio, the infrastructure diagram and nightly backups, with its networks, storage and known operational gaps.
 
 ## The loop
 

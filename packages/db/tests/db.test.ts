@@ -47,15 +47,26 @@ describe('database', () => {
     sqlite.close();
   });
 
-  test('seeds a demo workspace exactly once', () => {
+  test('seeds both demo workspaces exactly once', () => {
     const { db, sqlite } = initializeDatabase(':memory:');
     const first = seedDemo(db);
     const second = seedDemo(db);
     expect(first.seeded).toBe(true);
     expect(second.seeded).toBe(false);
-    expect(db.select().from(projects).all()).toHaveLength(1);
-    expect(db.select().from(graphs).all()).toHaveLength(1);
-    expect(db.select().from(projects).get()?.name).toBe('Acme Commerce Platform');
+    expect(db.select().from(projects).all()).toHaveLength(2);
+    expect(db.select().from(graphs).all()).toHaveLength(2);
+    const names = db.select().from(projects).all().map((project) => project.name).sort();
+    expect(names).toEqual(['Acme Commerce Platform', 'IT Works - Dev Infrastructure']);
+    sqlite.close();
+  });
+
+  test('adds the IT Works demo to a database that already contains Acme', () => {
+    const { db, sqlite } = initializeDatabase(':memory:');
+    seedDemo(db);
+    db.delete(projects).where(eq(projects.id, 'proj_itw_dev')).run();
+    const result = seedDemo(db);
+    expect(result.seeded).toBe(true);
+    expect(db.select().from(projects).all()).toHaveLength(2);
     sqlite.close();
   });
 
@@ -63,6 +74,8 @@ describe('database', () => {
     const { db, sqlite } = initializeDatabase(':memory:');
     seedDemo(db);
     db.delete(projects).where(eq(projects.id, 'proj_acme')).run();
+    expect(db.select().from(graphs).all()).toHaveLength(1);
+    db.delete(projects).where(eq(projects.id, 'proj_itw_dev')).run();
     expect(db.select().from(graphs).all()).toHaveLength(0);
     sqlite.close();
   });
