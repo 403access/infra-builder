@@ -452,4 +452,12 @@ export class ApiClient {
   }
 }
 
-export type { ProjectSettings, SimulationResult, CompileResult, CompiledFile, Diagnostic, SystemFact };
+export type {
+  ProjectSettings,
+  SimulationResult,
+  CompileResult,
+  CompiledFile,
+  Diagnostic,
+  SystemFact,
+  AuditFinding,
+};

@@ -153,3 +153,49 @@ export function useSystemInfo(instanceId: string) {
     retry: 0,
   });
 }
+
+export function useAudits(projectId: string) {
+  return useQuery({
+    queryKey: queryKeys.audits(projectId),
+    queryFn: async () => (await api.listAudits(projectId)).audits,
+    enabled: Boolean(projectId),
+  });
+}
+
+export function useAudit(runId: string | undefined) {
+  return useQuery({
+    queryKey: queryKeys.audit(runId ?? ''),
+    queryFn: () => api.getAudit(runId!),
+    enabled: Boolean(runId),
+  });
+}
+
+export function useRunAudit(projectId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (instanceId?: string) => api.runAudit(projectId, instanceId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.audits(projectId) });
+      queryClient.invalidateQueries({ queryKey: ['activity'] });
+    },
+  });
+}
+
+export function useBackups(projectId: string) {
+  return useQuery({
+    queryKey: queryKeys.backups(projectId),
+    queryFn: () => api.backups(projectId),
+    enabled: Boolean(projectId),
+  });
+}
+
+export function useRunBackup(projectId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (nodeId: string) => api.runBackup(projectId, nodeId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.backups(projectId) });
+      queryClient.invalidateQueries({ queryKey: ['activity'] });
+    },
+  });
+}
