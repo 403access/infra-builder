@@ -241,7 +241,7 @@ export function App() {
               </a>
             </Button>
             <Button asChild size="sm">
-              <a href={`${docsUrl}introduction`}>
+              <a href={docsUrl}>
                 Get started <ArrowRight className="h-3.5 w-3.5" />
               </a>
             </Button>
@@ -266,7 +266,7 @@ export function App() {
               </p>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-2">
                 <Button asChild size="lg">
-                  <a href={`${docsUrl}introduction`}>
+                  <a href={docsUrl}>
                     <Play className="h-4 w-4" /> Get started
                   </a>
                 </Button>
@@ -511,7 +511,7 @@ bun run dev
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-2">
               <Button asChild size="lg">
-                <a href={`${docsUrl}introduction`}>Read the docs <ArrowRight className="h-4 w-4" /></a>
+                <a href={docsUrl}>Read the docs <ArrowRight className="h-4 w-4" /></a>
               </Button>
               <Button asChild size="lg" variant="outline">
                 <a href={repoUrl} target="_blank" rel="noreferrer"><Github className="h-4 w-4" /> Contribute</a>
@@ -534,7 +534,7 @@ bun run dev
           </div>
           <div className="grid grid-cols-2 gap-x-10 gap-y-4 text-[11px] sm:grid-cols-3">
             <FooterColumn title="Product" links={[['Features', '#features'], ['Plugins', '#plugins'], ['Workflow', '#workflow']]} />
-            <FooterColumn title="Docs" links={[['Introduction', `${docsUrl}introduction`], ['Plugin SDK', `${docsUrl}plugin-sdk`], ['API', `${docsUrl}api-reference`]]} />
+            <FooterColumn title="Docs" links={[['Introduction', docsUrl], ['Plugin SDK', `${docsUrl}plugin-sdk`], ['API', `${docsUrl}api-reference`]]} />
             <FooterColumn title="Project" links={[['GitHub', repoUrl], ['Issues', `${repoUrl}/issues`], ['License', `${repoUrl}/blob/main/LICENSE`]]} />
           </div>
         </div>
