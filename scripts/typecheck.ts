@@ -14,6 +14,7 @@ const workspaces = [
   'apps/api',
   'apps/web',
   'apps/marketing',
+  'apps/docs',
   'apps/e2e',
 ];
 
