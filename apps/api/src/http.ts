@@ -61,6 +61,7 @@ export function withCors(response: Response, origin: string, request: Request): 
 
 export function sseStream(
   setup: (send: (event: string, data: unknown) => void) => () => void,
+  signal?: AbortSignal,
 ): Response {
   const encoder = new TextEncoder();
   let cleanup: (() => void) | undefined;
@@ -87,9 +88,15 @@ export function sseStream(
       const stop = setup(send);
       const originalCleanup = cleanup;
       cleanup = () => {
+        signal?.removeEventListener('abort', abort);
         stop();
         originalCleanup?.();
       };
+      const abort = () => cleanup?.();
+      if (signal) {
+        if (signal.aborted) abort();
+        else signal.addEventListener('abort', abort, { once: true });
+      }
     },
     cancel() {
       cleanup?.();
