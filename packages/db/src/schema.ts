@@ -151,6 +151,27 @@ export const backupRuns = sqliteTable(
   (table) => [index('backup_runs_project_idx').on(table.projectId, table.createdAt)],
 );
 
+export const driftReports = sqliteTable(
+  'drift_reports',
+  {
+    id: text('id').primaryKey(),
+    projectId: text('project_id')
+      .notNull()
+      .references(() => projects.id, { onDelete: 'cascade' }),
+    instanceId: text('instance_id').references(() => instances.id, { onDelete: 'set null' }),
+    source: text('source', { enum: ['ssh', 'simulated'] })
+      .notNull()
+      .default('ssh'),
+    host: text('host'),
+    score: real('score').notNull().default(100),
+    inSync: integer('in_sync', { mode: 'boolean' }).notNull().default(true),
+    summaryJson: text('summary_json').notNull().default('{}'),
+    reportJson: text('report_json').notNull().default('{}'),
+    createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
+  },
+  (table) => [index('drift_reports_project_idx').on(table.projectId, table.createdAt)],
+);
+
 export const compilations = sqliteTable(
   'compilations',
   {

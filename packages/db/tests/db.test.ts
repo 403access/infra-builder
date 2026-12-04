@@ -14,6 +14,7 @@ describe('database', () => {
     expect(names).toContain('graphs');
     expect(names).toContain('audit_runs');
     expect(names).toContain('backup_runs');
+    expect(names).toContain('drift_reports');
     expect(names).toContain('schema_migrations');
     sqlite.close();
   });
