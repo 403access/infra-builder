@@ -7,6 +7,7 @@ import { Router } from './router';
 import { errorResponse, json, notFound, withCors } from './http';
 import { loadPlugins } from './plugins';
 import { registerProjectRoutes } from './routes/projects';
+import { registerInstanceRoutes } from './routes/instances';
 
 export function createApp(options: AppOptions = {}): AppInstance {
   let db: AppDatabase;
@@ -40,6 +41,7 @@ export function createApp(options: AppOptions = {}): AppInstance {
   const router = new Router();
   registerMetaRoutes(router, ctx);
   registerProjectRoutes(router, ctx);
+  registerInstanceRoutes(router, ctx);
 
   return {
     ctx,
