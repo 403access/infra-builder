@@ -47,13 +47,12 @@ const actionSchema = z.object({
 
 type InstanceRow = typeof instances.$inferSelect;
 
-export function registerInstanceRoutes(router: Router, ctx: AppContext, exec?: ExecFn) {
-  router.get('/api/instances', (_request, _params, url) => {
+export function registerInstanceRoutes(router: Router, ctx: AppContext, exec?: ExecFn) {  router.get('/api/instances', (_request, _params, url) => {
     const projectId = url.searchParams.get('projectId');
     const rows = projectId
       ? ctx.db.select().from(instances).where(eq(instances.projectId, projectId)).all()
       : ctx.db.select().from(instances).all();
-    return json({ instances: rows.map(toDto) });
+    return json({ instances: rows.map(instanceToDto) });
   });
 
   router.post('/api/instances', async (request) => {
@@ -100,13 +99,13 @@ export function registerInstanceRoutes(router: Router, ctx: AppContext, exec?: E
     });
 
     const row = ctx.db.select().from(instances).where(eq(instances.id, id)).get()!;
-    return json(toDto(row), { status: 201 });
+    return json(instanceToDto(row), { status: 201 });
   });
 
   router.get('/api/instances/:id', async (_request, params) => {
     const row = ctx.db.select().from(instances).where(eq(instances.id, params.id!)).get();
     if (!row) return notFound(`Instance "${params.id}" was not found.`);
-    const dto = toDto(row);
+    const dto = instanceToDto(row);
     const runner = runnerFor(dto, exec);
     const [healthSnapshot, containers] = await Promise.all([runner.health(dto), runner.containers(dto)]);
     return json({ ...dto, healthSnapshot, containers });
@@ -125,7 +124,7 @@ export function registerInstanceRoutes(router: Router, ctx: AppContext, exec?: E
       })
       .where(eq(instances.id, params.id!))
       .run();
-    return json(toDto(ctx.db.select().from(instances).where(eq(instances.id, params.id!)).get()!));
+    return json(instanceToDto(ctx.db.select().from(instances).where(eq(instances.id, params.id!)).get()!));
   });
 
   router.delete('/api/instances/:id', (_request, params) => {
@@ -250,7 +249,7 @@ export function registerInstanceRoutes(router: Router, ctx: AppContext, exec?: E
     });
 
     const updated = ctx.db.select().from(instances).where(eq(instances.id, dto.id)).get()!;
-    return json({ ...result, instance: toDto(updated) });
+    return json({ ...result, instance: instanceToDto(updated) });
   });
 
   router.get('/api/activity', (_request, _params, url) => {
@@ -278,10 +277,10 @@ export function registerInstanceRoutes(router: Router, ctx: AppContext, exec?: E
 function requireInstance(ctx: AppContext, id: string): InstanceDto {
   const row = ctx.db.select().from(instances).where(eq(instances.id, id)).get();
   if (!row) throw new HttpError(404, 'not_found', `Instance "${id}" was not found.`);
-  return toDto(row);
+  return instanceToDto(row);
 }
 
-function toDto(row: InstanceRow): InstanceDto {
+export function instanceToDto(row: InstanceRow): InstanceDto {
   return {
     id: row.id,
     projectId: row.projectId,

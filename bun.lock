@@ -20,7 +20,10 @@
         "@infra-builder/api-client": "workspace:*",
         "@infra-builder/core": "workspace:*",
         "@infra-builder/db": "workspace:*",
+        "@infra-builder/plugin-audit": "workspace:*",
+        "@infra-builder/plugin-backup": "workspace:*",
         "@infra-builder/plugin-docker-compose": "workspace:*",
+        "@infra-builder/plugin-system-info": "workspace:*",
         "drizzle-orm": "^0.38.3",
         "zod": "^3.24.1",
       },
@@ -104,12 +107,46 @@
         "typescript": "^5.7.3",
       },
     },
+    "packages/plugins/audit": {
+      "name": "@infra-builder/plugin-audit",
+      "version": "1.0.0",
+      "dependencies": {
+        "@infra-builder/core": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/bun": "latest",
+        "typescript": "^5.7.3",
+      },
+    },
+    "packages/plugins/backup": {
+      "name": "@infra-builder/plugin-backup",
+      "version": "1.0.0",
+      "dependencies": {
+        "@infra-builder/core": "workspace:*",
+        "yaml": "^2.7.0",
+      },
+      "devDependencies": {
+        "@types/bun": "latest",
+        "typescript": "^5.7.3",
+      },
+    },
     "packages/plugins/docker-compose": {
       "name": "@infra-builder/plugin-docker-compose",
       "version": "1.0.0",
       "dependencies": {
         "@infra-builder/core": "workspace:*",
         "yaml": "^2.7.0",
+      },
+      "devDependencies": {
+        "@types/bun": "latest",
+        "typescript": "^5.7.3",
+      },
+    },
+    "packages/plugins/system-info": {
+      "name": "@infra-builder/plugin-system-info",
+      "version": "1.0.0",
+      "dependencies": {
+        "@infra-builder/core": "workspace:*",
       },
       "devDependencies": {
         "@types/bun": "latest",
@@ -267,7 +304,13 @@
 
     "@infra-builder/e2e": ["@infra-builder/e2e@workspace:apps/e2e"],
 
+    "@infra-builder/plugin-audit": ["@infra-builder/plugin-audit@workspace:packages/plugins/audit"],
+
+    "@infra-builder/plugin-backup": ["@infra-builder/plugin-backup@workspace:packages/plugins/backup"],
+
     "@infra-builder/plugin-docker-compose": ["@infra-builder/plugin-docker-compose@workspace:packages/plugins/docker-compose"],
+
+    "@infra-builder/plugin-system-info": ["@infra-builder/plugin-system-info@workspace:packages/plugins/system-info"],
 
     "@infra-builder/ui": ["@infra-builder/ui@workspace:packages/ui"],
 
