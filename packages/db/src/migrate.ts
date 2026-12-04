@@ -103,6 +103,19 @@ const STATEMENTS = [
     created_at INTEGER NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS backup_runs_project_idx ON backup_runs(project_id, created_at)`,
+  `CREATE TABLE IF NOT EXISTS drift_reports (
+    id TEXT PRIMARY KEY NOT NULL,
+    project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    instance_id TEXT REFERENCES instances(id) ON DELETE SET NULL,
+    source TEXT NOT NULL DEFAULT 'ssh',
+    host TEXT,
+    score REAL NOT NULL DEFAULT 100,
+    in_sync INTEGER NOT NULL DEFAULT 1,
+    summary_json TEXT NOT NULL DEFAULT '{}',
+    report_json TEXT NOT NULL DEFAULT '{}',
+    created_at INTEGER NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS drift_reports_project_idx ON drift_reports(project_id, created_at)`,
   `CREATE TABLE IF NOT EXISTS compilations (
     id TEXT PRIMARY KEY NOT NULL,
     project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -132,7 +145,7 @@ export function migrate(sqlite: Database): void {
   }
   sqlite
     .query('INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (?, ?)')
-    .run(1, timestamp);
+    .run(SCHEMA_VERSION, timestamp);
 }
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;

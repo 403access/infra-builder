@@ -156,6 +156,80 @@ Actions:
 { "action": "restart", "service": "api" }
 ```
 
+## Discovery & drift
+
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | `/projects/:id/discover` | Discover a host and diff it against the canvas |
+| GET | `/projects/:id/discoveries?instanceId=&limit=` | Discovery history |
+| GET | `/discoveries/:id` | Full persisted report |
+
+Target an existing instance:
+
+```json
+{ "instanceId": "inst_itwrepo" }
+```
+
+Or connect directly without registering an instance:
+
+```json
+{
+  "connection": {
+    "host": "172.18.52.11",
+    "user": "deploy",
+    "port": 22,
+    "identityFile": "/home/deploy/.ssh/id_ed25519"
+  }
+}
+```
+
+Discovery runs only `docker ps -a`, `docker network ls` and `docker volume ls` over SSH. The response is a persisted report:
+
+```json
+{
+  "id": "drift_ab12cd34ef",
+  "projectId": "proj_itw_dev",
+  "instanceId": null,
+  "source": "ssh",
+  "host": "172.18.52.11",
+  "score": 82,
+  "inSync": false,
+  "summary": {
+    "configured": 10,
+    "discovered": 12,
+    "matched": 10,
+    "missing": 0,
+    "unexpected": 2,
+    "changed": 1,
+    "networksConfigured": 2,
+    "networksMissing": 0,
+    "volumesConfigured": 2,
+    "volumesMissing": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 2
+  },
+  "changes": [
+    {
+      "id": "drift_1_image",
+      "kind": "image",
+      "severity": "medium",
+      "title": "Image drift: gitea",
+      "detail": "Configured gitea/gitea:latest, deployed gitea/gitea:1.23.0 (tag differs).",
+      "nodeId": "node_itw_gitea",
+      "configured": "gitea/gitea:latest",
+      "observed": "gitea/gitea:1.23.0",
+      "remediation": "Deploy the configured image tag or update the canvas to match the intended version."
+    }
+  ],
+  "matches": [{ "nodeId": "node_itw_gitea", "configuredName": "gitea", "observedName": "itwrepo-gitea-1" }],
+  "createdAt": "2026-12-04T09:00:00.000Z"
+}
+```
+
+Simulated instances return a deterministic report so the IT Works demo works offline.
+
 ## Realtime (SSE)
 
 `GET /instances/:id/health/stream`

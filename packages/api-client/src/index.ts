@@ -6,6 +6,8 @@ import type {
   CompileResult,
   CompiledFile,
   Diagnostic,
+  DiscoveredInfrastructure,
+  DriftReport,
   PluginListing,
   ProjectSettings,
   SimulationResult,
@@ -194,6 +196,25 @@ export interface BackupOverview {
     lastRun?: BackupRunDto;
   }[];
   runs: BackupRunDto[];
+}
+
+export interface DiscoveryRecord extends DriftReport {
+  id: string;
+  projectId: string;
+  instanceId: string | null;
+  createdAt: string;
+}
+
+export interface DiscoverConnectionInput {
+  host: string;
+  user?: string;
+  port?: number;
+  identityFile?: string;
+}
+
+export interface DiscoverInput {
+  instanceId?: string;
+  connection?: DiscoverConnectionInput;
 }
 
 export interface CreateProjectInput {
@@ -416,6 +437,19 @@ export class ApiClient {
     return this.get<{ facts: SystemFact[]; collectedAt: string }>(`/instances/${id}/system-info`);
   }
 
+  discover(projectId: string, input: DiscoverInput) {
+    return this.post<DiscoveryRecord>(`/projects/${projectId}/discover`, input);
+  }
+
+  discoveries(projectId: string, instanceId?: string) {
+    const query = instanceId ? `?instanceId=${encodeURIComponent(instanceId)}` : '';
+    return this.get<{ discoveries: DiscoveryRecord[] }>(`/projects/${projectId}/discoveries${query}`);
+  }
+
+  getDiscovery(id: string) {
+    return this.get<DiscoveryRecord>(`/discoveries/${id}`);
+  }
+
   activity(instanceId?: string) {
     const query = instanceId ? `?instanceId=${encodeURIComponent(instanceId)}` : '';
     return this.get<{ activity: ActivityEntry[] }>(`/activity${query}`);
@@ -460,4 +494,6 @@ export type {
   Diagnostic,
   SystemFact,
   AuditFinding,
+  DiscoveredInfrastructure,
+  DriftReport,
 };

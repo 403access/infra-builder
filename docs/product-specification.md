@@ -146,6 +146,18 @@ Global shell: left rail navigation, top bar with breadcrumbs and project switche
 | PLG-03 | Plugin detail | P2 | Description, author, categories, components, rules |
 | SET-01 | Workspace settings | P2 | Theme, default environment, API info |
 
+### 5.9 Discovery and drift
+
+| ID | Requirement | Priority | Acceptance criteria |
+| --- | --- | --- | --- |
+| DRF-01 | Connect to a host | P0 | Host, SSH user, port, optional identity file; read-only commands only |
+| DRF-02 | Discover inventory | P0 | Containers, networks and volumes with image, state, ports and labels |
+| DRF-03 | Diff against canvas | P0 | Missing, undeclared, image, state, port, network and volume changes |
+| DRF-04 | Score and evidence | P0 | Weighted score; each change shows configured versus observed values and remediation |
+| DRF-05 | History | P1 | Reports persisted per project/instance with timestamps and scores |
+| DRF-06 | Instance workflow | P1 | Run discovery from an existing instance's Drift tab |
+| DRF-07 | Simulated demo | P2 | Deterministic inventory so the IT Works workspace demonstrates drift offline |
+
 ## 6. Screen specifications
 
 ### 6.1 Projects
@@ -159,7 +171,7 @@ Global shell: left rail navigation, top bar with breadcrumbs and project switche
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│ breadcrumb · project · saved/dirty · [Simulate] [Compile] [Save]     │
+│ breadcrumb · project · saved/dirty · [Discover] [Simulate] [Compile] │
 ├──────────────┬────────────────────────────────────┬──────────────────┤
 │ PALETTE      │ CANVAS                             │ INSPECTOR        │
 │ search       │ React Flow                         │ selected node    │
@@ -197,8 +209,9 @@ Global shell: left rail navigation, top bar with breadcrumbs and project switche
 - Cards with status dot, name, project, mode badge, health bar, last seen, quick actions.
 - Create dialog with mode toggle and live-mode warning box.
 - Detail header: health gauge, status, uptime, CPU/memory tiles, refresh + actions.
-- Tabs: Overview, Containers, Logs, System info.
+- Tabs: Overview, Containers, Logs, System info, Drift, Activity.
 - Logs: terminal look, level colouring, filter input, service chips, pause/play, autoscroll toggle, download.
+- Drift: run read-only discovery, score, differences grouped by severity and a clickable discovery history.
 
 ### 6.6 Audits
 
@@ -276,7 +289,7 @@ v1 ships **no telemetry**. The marketing site has no trackers. Any future analyt
 
 ## 11. Release criteria (v1)
 
-- All five roadmap phases merged.
+- All six roadmap phases merged.
 - Unit, integration and E2E suites green in CI.
 - A new user can create a project and compile a stack without reading source code.
 - Docs cover definition, roadmap, phase roadmaps, product/technical specs, plugin SDK and API.
@@ -291,5 +304,5 @@ v1 ships **no telemetry**. The marketing site has no trackers. Any future analyt
 - Cost provider integration and budget alerts.
 - Restore drills with verification and evidence attachments.
 - Plugin marketplace with signatures and permissions.
-- Drift detection between graph, compiled artifacts and live containers.
+- Diff remediation plans applied through the guarded runner.
 - Zip export and Git commit integration.

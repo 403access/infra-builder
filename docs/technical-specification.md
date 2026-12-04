@@ -235,6 +235,18 @@ Compilation is idempotent for the same graph and plugin versions.
 4. Score = `clamp(100 − 25·critical − 10·high − 4·medium − 1·low, 0, 100)`.
 5. Persist run, findings and the fact snapshot.
 
+### 5.5 Discovery and drift
+
+1. Resolve the target: an existing instance, or a transient SSH connection (`host`, `user`, `port`, optional `identityFile`).
+2. Run three fixed, read-only commands over SSH: `docker ps -a --format '{{json .}}'`, `docker network ls --format '{{json .}}'`, `docker volume ls --format '{{json .}}'`.
+3. Parse containers, ports, health, networks, mounts and `com.docker.compose.*` labels. Non-Compose names fall back to project-prefix and replica-suffix normalisation.
+4. Build the configured inventory from the same component types and service names as the Compose compiler.
+5. Match configured services to observed containers, then diff image repository/tag, state, published host ports, undeclared containers, and declared networks/volumes that are absent.
+6. Score = `clamp(100 − 30·critical − 15·high − 8·medium − 3·low, 0, 100)`; changes are sorted by severity.
+7. Persist a `drift_reports` row with the full report and summary. Simulated instances receive a deterministic inventory (one stopped service, `:latest` tag movement and an undeclared sidecar) so demos work offline.
+
+Discovery has no write path: the SSH executor only receives the three inspection commands.
+
 ## 6. Persistence
 
 | Table | Purpose | Notes |
@@ -249,6 +261,7 @@ Compilation is idempotent for the same graph and plugin versions.
 | `audit_findings` | per-run findings | severity, remediation, evidence |
 | `backup_runs` | backup history | bytes, duration, status |
 | `compilations` | artifact + diagnostic history | files JSON |
+| `drift_reports` | discovery + diff history | score, summary, full report JSON |
 
 - WAL mode, foreign keys ON, cascading deletes from projects.
 - Migrations are idempotent SQL executed at boot and by `bun run db:migrate`.
@@ -313,7 +326,15 @@ Base: `/api`. JSON in/out; errors use a consistent envelope:
 | GET | `/audits/:runId` | run + findings |
 | GET | `/audit-rules` | rules catalogue |
 
-### 7.5 Health
+### 7.5 Discovery and drift
+
+| Method | Path | Body / Query | Result |
+| --- | --- | --- | --- |
+| POST | `/projects/:id/discover` | `{ instanceId? }` or `{ connection: { host, user?, port?, identityFile? } }` | full `DriftReport` + report id |
+| GET | `/projects/:id/discoveries` | `?instanceId=&limit=` | report history |
+| GET | `/discoveries/:id` | — | persisted report |
+
+### 7.6 Health
 
 `GET /api/health` → `{ status: 'ok', version, uptime, plugins, database }`.
 
@@ -344,6 +365,7 @@ const runner = instance.mode === 'live' ? new SshDockerRunner(exec) : new Simula
 - 10 s timeout for reads, 60 s for actions; output capped at 256 KB.
 - Destructive actions (`stop`, `exec`) require `confirm: true` in the request body.
 - Live mode is marked with a red badge in the UI. Simulation mode never executes a command.
+- Discovery reuses the SSH executor but sends only `docker ps`, `docker network ls` and `docker volume ls`; no action or shell is exposed through the discovery endpoints.
 
 ## 10. Web architecture
 
@@ -429,5 +451,5 @@ CI runs typecheck, unit/integration, build and E2E. Playwright traces and screen
 - Postgres adapter and optimistic concurrency for teams.
 - WebSocket/CRDT collaboration.
 - Background job queue for backups/audits and long-running actions.
-- Artifact diff and Git export integration.
+- Artifact diff, drift remediation plans and Git export integration.
 - OpenTelemetry traces and structured logs.

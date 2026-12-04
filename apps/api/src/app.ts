@@ -11,6 +11,7 @@ import { registerInstanceRoutes } from './routes/instances';
 import { registerSystemInfoRoutes } from './routes/system-info';
 import { registerAuditRoutes } from './routes/audits';
 import { registerBackupRoutes } from './routes/backups';
+import { registerDiscoveryRoutes } from './routes/discovery';
 
 export function createApp(options: AppOptions = {}): AppInstance {
   let db: AppDatabase;
@@ -48,6 +49,7 @@ export function createApp(options: AppOptions = {}): AppInstance {
   registerSystemInfoRoutes(router, ctx);
   registerAuditRoutes(router, ctx);
   registerBackupRoutes(router, ctx);
+  registerDiscoveryRoutes(router, ctx);
 
   return {
     ctx,

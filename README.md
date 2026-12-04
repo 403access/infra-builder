@@ -21,6 +21,7 @@ Infra Builder is an open-source, plugin-driven workspace for building and managi
 - **Operate** — instances with SSE health and logs, container actions, confirmations and an activity trail.
 - **Protect** — rsync and restic policies with retention and restore drills.
 - **Audit** — users, groups, file permissions, SSH keys, Docker socket and 30+ plugin rules with remediation.
+- **Discover & diff** — read-only SSH discovery of Docker hosts compared with the canvas: missing, undeclared, image, state, port, network and volume drift.
 - **Local-first** — Bun + SQLite, no external database or SaaS dependency.
 - **Tested** — engine, plugin, database, HTTP, web and Playwright end-to-end suites.
 
@@ -112,7 +113,7 @@ Start with:
 
 ## How delivery works
 
-Five roadmap phases, each delivered on its own branch behind a pull request, with atomic commits per sub-item:
+Six roadmap phases, each delivered on its own branch behind a pull request, with atomic commits per sub-item:
 
 | Phase | Scope | PR |
 | --- | --- | --- |
@@ -121,6 +122,7 @@ Five roadmap phases, each delivered on its own branch behind a pull request, wit
 | 3 | Operations console, realtime | [#3](https://github.com/403access/infra-builder/pull/3) |
 | 4 | Backups, system info, audits | [#4](https://github.com/403access/infra-builder/pull/4) |
 | 5 | Marketing, docs, release | [#5](https://github.com/403access/infra-builder/pull/5) |
+| 6 | Discovery & drift | [#7](https://github.com/403access/infra-builder/pull/7) |
 
 `bun run pr:create` / `pr:merge` automate PRs using your stored GitHub credentials.
 
