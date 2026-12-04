@@ -4,6 +4,33 @@
 
 @layer base {
   :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 200 90% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 94%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 210 40% 93%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 88%;
+    --input: 214 32% 82%;
+    --ring: 200 90% 42%;
+    --success: 152 69% 32%;
+    --warning: 32 95% 38%;
+    --danger: 0 72% 48%;
+    --radius: 0.65rem;
+    color-scheme: light;
+  }
+
+  .dark {
     --background: 222 47% 5%;
     --foreground: 210 30% 96%;
     --card: 222 40% 8%;
@@ -26,7 +53,7 @@
     --success: 152 69% 45%;
     --warning: 38 92% 55%;
     --danger: 0 72% 58%;
-    --radius: 0.65rem;
+    color-scheme: dark;
   }
 
   * {
@@ -79,7 +106,7 @@
   display: none;
 }
 .react-flow__controls {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid hsl(var(--border));
@@ -112,7 +139,7 @@
 }
 .react-flow__node.selected .infra-node {
   border-color: hsl(var(--primary));
-  box-shadow: 0 0 0 1px hsl(var(--primary)), 0 12px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 1px hsl(var(--primary)), 0 12px 40px rgba(0, 0, 0, 0.18);
 }
 .react-flow__node {
   font-size: 12px;

@@ -35,10 +35,10 @@ export function severityColor(severity: string): string {
     case 'warn':
       return 'text-warning';
     case 'medium':
-      return 'text-amber-400';
+      return 'text-amber-600 dark:text-amber-400';
     case 'low':
     case 'info':
-      return 'text-sky-400';
+      return 'text-sky-600 dark:text-sky-400';
     default:
       return 'text-muted-foreground';
   }

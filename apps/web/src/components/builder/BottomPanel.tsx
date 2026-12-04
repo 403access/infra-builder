@@ -358,7 +358,7 @@ function DiagnosticRow({
             ? 'text-danger'
             : diagnostic.severity === 'warning'
               ? 'text-warning'
-              : 'text-sky-400',
+              : 'text-sky-600 dark:text-sky-400',
         )}
       />
       <div className="min-w-0 flex-1">

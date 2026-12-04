@@ -45,7 +45,7 @@ const config: Config = {
     image: 'img/social-card.svg',
     colorMode: {
       defaultMode: 'dark',
-      disableSwitch: true,
+      disableSwitch: false,
       respectPrefersColorScheme: false,
     },
     navbar: {
@@ -60,7 +60,7 @@ const config: Config = {
       ],
     },
     footer: {
-      style: 'dark',
+      style: 'light',
       links: [
         {
           title: 'Product',
@@ -98,7 +98,7 @@ const config: Config = {
       },
     },
     mermaid: {
-      theme: { light: 'dark', dark: 'dark' },
+      theme: { light: 'default', dark: 'dark' },
     },
   },
 };

@@ -9,7 +9,7 @@ import {
   Settings,
   ShieldCheck,
 } from 'lucide-react';
-import { cn } from '@infra-builder/ui';
+import { cn, ThemeToggle } from '@infra-builder/ui';
 
 const navigation = [
   { to: '/', label: 'Projects', icon: LayoutGrid, end: true },
@@ -61,6 +61,7 @@ export function AppShell() {
           >
             <Boxes className="h-[18px] w-[18px]" />
           </a>
+          <ThemeToggle className="h-10 w-10" />
           <NavLink
             to="/settings"
             title="Settings"

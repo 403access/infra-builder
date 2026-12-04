@@ -18,7 +18,7 @@ import {
 } from '@xyflow/react';
 import { AlertTriangle, CircleAlert } from 'lucide-react';
 import type { ComponentDefinition, ComponentCategory } from '@infra-builder/core';
-import { cn } from '@infra-builder/ui';
+import { cn, useTheme } from '@infra-builder/ui';
 import { useBuilderStore } from '../../stores/builder';
 import { ComponentIcon, categoryColors } from './icons';
 
@@ -148,6 +148,7 @@ function CanvasInner({ definitions, diagnostics, defaultViewport, onViewportChan
   const addNode = useBuilderStore((state) => state.addNode);
   const pushHistory = useBuilderStore((state) => state.pushHistory);
   const [instance, setInstance] = useState<ReactFlowInstance | null>(null);
+  const { theme } = useTheme();
 
   const rfNodes = useMemo<Node[]>(
     () =>
@@ -227,14 +228,14 @@ function CanvasInner({ definitions, diagnostics, defaultViewport, onViewportChan
           proOptions={{ hideAttribution: true }}
           className="bg-background"
         >
-          <Background variant={BackgroundVariant.Dots} gap={18} size={1} color="#243244" />
+          <Background variant={BackgroundVariant.Dots} gap={18} size={1} color={theme === 'dark' ? '#243244' : '#cbd5e1'} />
           <Controls position="bottom-left" showInteractive={false} />
           <MiniMap
             position="bottom-right"
             pannable
             zoomable
             className="hidden 2xl:block"
-            maskColor="rgba(5,10,18,0.75)"
+            maskColor={theme === 'dark' ? 'rgba(5,10,18,0.75)' : 'rgba(248,250,252,0.8)'}
             nodeColor={(node) => {
               const definition = definitions.get((node.data as { nodeType?: string }).nodeType ?? '');
               return definition ? categoryColors[definition.category] ?? '#64748b' : '#64748b';
