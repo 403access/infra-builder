@@ -10,10 +10,11 @@ describe('api meta routes', () => {
     const app = createApp({ databasePath: ':memory:', seed: false });
     const response = await request(app, '/api/health');
     expect(response.status).toBe(200);
-    const body = (await response.json()) as { status: string; database: string; plugins: number };
+    const body = (await response.json()) as { status: string; database: string; plugins: number; components: number };
     expect(body.status).toBe('ok');
     expect(body.database).toBe('ok');
-    expect(body.plugins).toBe(1);
+    expect(body.plugins).toBe(4);
+    expect(body.components).toBe(9);
     app.close();
   });
 
@@ -22,9 +23,14 @@ describe('api meta routes', () => {
     const response = await request(app, '/api/plugins');
     expect(response.status).toBe(200);
     const body = (await response.json()) as { plugins: { manifest: { id: string }; enabled: boolean }[] };
-    expect(body.plugins).toHaveLength(1);
-    expect(body.plugins[0]?.manifest.id).toBe('docker-compose');
-    expect(body.plugins[0]?.enabled).toBe(true);
+    expect(body.plugins).toHaveLength(4);
+    expect(body.plugins.map((plugin) => plugin.manifest.id).sort()).toEqual([
+      'audit',
+      'backup',
+      'docker-compose',
+      'system-info',
+    ]);
+    expect(body.plugins.every((plugin) => plugin.enabled)).toBe(true);
     app.close();
   });
 
