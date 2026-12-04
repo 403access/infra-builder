@@ -88,7 +88,7 @@ export async function compileGraph(
     }
   }
 
-  files.sort((a, b) => a.path.localeCompare(b.path));
+  files.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
   const uniqueDiagnostics = dedupeDiagnostics(diagnostics);
   const errors = uniqueDiagnostics.filter((entry) => entry.severity === 'error').length;
   const warnings = uniqueDiagnostics.filter((entry) => entry.severity === 'warning').length;
