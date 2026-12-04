@@ -7,6 +7,7 @@ import {
   Cpu,
   HardDrive,
   MemoryStick,
+  Radar,
   RefreshCw,
   RotateCw,
   ShieldAlert,
@@ -52,6 +53,7 @@ import { toast } from '../stores/toast';
 import { ContainersTable } from '../components/operations/ContainersTable';
 import { LogTerminal } from '../components/operations/LogTerminal';
 import { SystemInfoPanel } from '../components/operations/SystemInfoPanel';
+import { DriftPanel } from '../components/operations/DriftPanel';
 
 const EMPTY_HISTORY: { health: number; cpu: number; at: string }[] = [];
 
@@ -192,6 +194,9 @@ export function InstanceDetailPage() {
             <TabsTrigger value="containers">Containers ({containers.length})</TabsTrigger>
             <TabsTrigger value="logs">Logs</TabsTrigger>
             <TabsTrigger value="system">System info</TabsTrigger>
+            <TabsTrigger value="drift">
+              <Radar className="mr-1.5 h-3.5 w-3.5" /> Drift
+            </TabsTrigger>
             <TabsTrigger value="activity">Activity</TabsTrigger>
           </TabsList>
 
@@ -283,6 +288,12 @@ export function InstanceDetailPage() {
           <TabsContent value="system" className="min-h-0 flex-1 overflow-y-auto panel-scroll">
             <div className="mt-2">
               <SystemInfoPanel instanceId={id} />
+            </div>
+          </TabsContent>
+
+          <TabsContent value="drift" className="min-h-0 flex-1 overflow-y-auto panel-scroll">
+            <div className="mt-2">
+              <DriftPanel instanceId={id} projectId={data.projectId} host={data.host} mode={data.mode} />
             </div>
           </TabsContent>
 

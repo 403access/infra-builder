@@ -13,6 +13,7 @@ import { Palette } from '../components/builder/Palette';
 import { BuilderCanvas, type NodeDiagnostics } from '../components/builder/BuilderCanvas';
 import { Inspector } from '../components/builder/Inspector';
 import { BottomPanel } from '../components/builder/BottomPanel';
+import { DiscoveryDialog } from '../components/drift/DiscoveryDialog';
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -29,6 +30,7 @@ export function BuilderPage() {
   const [simulation, setSimulation] = useState<SimulateResponse>();
   const [compilation, setCompilation] = useState<CompileResponse>();
   const [running, setRunning] = useState<'simulate' | 'compile' | null>(null);
+  const [discoverOpen, setDiscoverOpen] = useState(false);
   const viewportRef = useRef<Viewport>({ x: 0, y: 0, zoom: 1 });
   const loadedRef = useRef<string | null>(null);
 
@@ -180,6 +182,9 @@ export function BuilderPage() {
     );
   }
 
+  const serverIp = project.data.settings?.serverIp;
+  const defaultHost = typeof serverIp === 'string' ? serverIp : undefined;
+
   return (
     <div className="flex h-full flex-col">
       <BuilderToolbar
@@ -190,7 +195,17 @@ export function BuilderPage() {
         onSave={() => void saveNow().catch((error) => toast({ title: 'Save failed', description: errorMessage(error), variant: 'error' }))}
         onSimulate={() => void handleSimulate()}
         onCompile={() => void handleCompile()}
+        onDiscover={() => setDiscoverOpen(true)}
       />
+      {projectId ? (
+        <DiscoveryDialog
+          projectId={projectId}
+          projectName={project.data.name}
+          {...(defaultHost ? { defaultHost } : {})}
+          open={discoverOpen}
+          onOpenChange={setDiscoverOpen}
+        />
+      ) : null}
       <div className="flex min-h-0 flex-1">
         <Palette
           onAdd={(definition) => {

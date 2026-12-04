@@ -14,6 +14,8 @@ export const queryKeys = {
   audit: (runId: string) => ['audit', runId] as const,
   backups: (projectId: string) => ['backups', projectId] as const,
   systemInfo: (id: string) => ['instances', id, 'system-info'] as const,
+  discoveries: (projectId: string, instanceId?: string) =>
+    ['discoveries', projectId, instanceId ?? 'all'] as const,
 };
 
 export function useProjects() {
@@ -195,6 +197,26 @@ export function useRunBackup(projectId: string) {
     mutationFn: (nodeId: string) => api.runBackup(projectId, nodeId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.backups(projectId) });
+      queryClient.invalidateQueries({ queryKey: ['activity'] });
+    },
+  });
+}
+
+export function useDiscoveries(projectId: string, instanceId?: string) {
+  return useQuery({
+    queryKey: queryKeys.discoveries(projectId, instanceId),
+    queryFn: async () => (await api.discoveries(projectId, instanceId)).discoveries,
+    enabled: Boolean(projectId),
+  });
+}
+
+export function useRunDiscovery(projectId: string, instanceId?: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: Parameters<typeof api.discover>[1]) => api.discover(projectId, input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.discoveries(projectId, instanceId) });
+      queryClient.invalidateQueries({ queryKey: ['discoveries'] });
       queryClient.invalidateQueries({ queryKey: ['activity'] });
     },
   });

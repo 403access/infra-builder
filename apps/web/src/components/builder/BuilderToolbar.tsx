@@ -5,6 +5,7 @@ import {
   CircleDot,
   CloudOff,
   Play,
+  Radar,
   Redo2,
   Save,
   Undo2,
@@ -22,9 +23,19 @@ interface BuilderToolbarProps {
   onSave: () => void;
   onSimulate: () => void;
   onCompile: () => void;
+  onDiscover: () => void;
 }
 
-export function BuilderToolbar({ project, saving, simulating, compiling, onSave, onSimulate, onCompile }: BuilderToolbarProps) {
+export function BuilderToolbar({
+  project,
+  saving,
+  simulating,
+  compiling,
+  onSave,
+  onSimulate,
+  onCompile,
+  onDiscover,
+}: BuilderToolbarProps) {
   const dirty = useBuilderStore((state) => state.dirty);
   const undo = useBuilderStore((state) => state.undo);
   const redo = useBuilderStore((state) => state.redo);
@@ -80,6 +91,14 @@ export function BuilderToolbar({ project, saving, simulating, compiling, onSave,
             <Redo2 className="h-3.5 w-3.5" />
           </Button>
         </div>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={onDiscover}
+          title="Discover the deployed host and diff it with the canvas"
+        >
+          <Radar className="h-3.5 w-3.5" /> Discover
+        </Button>
         <Button variant="outline" size="sm" onClick={onSave} loading={saving} title="Save (Ctrl+S)">
           <Save className="h-3.5 w-3.5" /> Save
         </Button>
