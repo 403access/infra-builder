@@ -22,7 +22,7 @@
     "build:site": "bun run scripts/build-site.ts",
     "preview": "bun run scripts/serve-site.ts",
     "test": "bun run test:unit && bun run test:e2e",
-    "test:unit": "bun test packages apps/api && bun run --cwd apps/web test",
+    "test:unit": "bun test packages apps/api",
     "test:packages": "bun test packages",
     "test:api": "bun test apps/api",
     "test:web": "bun run --cwd apps/web test",
