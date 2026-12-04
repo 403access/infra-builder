@@ -12,8 +12,9 @@ const forbidden = [
 let failures = 0;
 const glob = new Glob('{packages,apps,scripts}/**/*.{ts,tsx}');
 for await (const file of glob.scan('.')) {
-  if (file.includes('node_modules') || file.includes('/dist/') || file.includes('/build/')) continue;
-  if (file.endsWith('scripts/lint.ts')) continue;
+  const normalized = file.replace(/\\/g, '/');
+  if (normalized.includes('node_modules') || normalized.includes('/dist/') || normalized.includes('/build/')) continue;
+  if (normalized.endsWith('scripts/lint.ts')) continue;
   const content = await Bun.file(file).text();
   for (const rule of forbidden) {
     if (rule.pattern.test(content)) {
