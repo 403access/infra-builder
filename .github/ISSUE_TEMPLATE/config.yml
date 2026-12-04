@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://403access.github.io/infra-builder/docs/
+    about: Read the specs, plugin SDK and deployment guide first.
+  - name: Security report
+    url: https://github.com/403access/infra-builder/security/advisories/new
+    about: Report vulnerabilities privately.

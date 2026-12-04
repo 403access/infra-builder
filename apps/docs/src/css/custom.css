@@ -1,0 +1,111 @@
+:root {
+  --ifm-color-primary: #38bdf8;
+  --ifm-color-primary-dark: #0ea5e9;
+  --ifm-color-primary-darker: #0284c7;
+  --ifm-color-primary-darkest: #0369a1;
+  --ifm-color-primary-light: #7dd3fc;
+  --ifm-color-primary-lighter: #bae6fd;
+  --ifm-color-primary-lightest: #e0f2fe;
+  --ifm-background-color: #060b13;
+  --ifm-background-surface-color: #0b1220;
+  --ifm-navbar-background-color: rgba(6, 11, 19, 0.85);
+  --ifm-footer-background-color: #050a12;
+  --ifm-font-family-base: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ifm-font-family-monospace: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --ifm-code-font-size: 92%;
+  --ifm-heading-font-weight: 650;
+  --ifm-toc-border-color: #1e293b;
+  --docusaurus-highlighted-code-line-bg: rgba(56, 189, 248, 0.12);
+}
+
+html[data-theme='dark'] {
+  --ifm-background-color: #060b13;
+  --ifm-background-surface-color: #0b1220;
+  --ifm-color-content-secondary: #94a3b8;
+  --ifm-menu-color: #cbd5e1;
+  --ifm-menu-color-active: #38bdf8;
+  --ifm-navbar-shadow: 0 1px 0 #1e293b;
+}
+
+body {
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgba(56, 189, 248, 0.12), transparent 60%),
+    radial-gradient(700px 400px at 100% 0%, rgba(168, 85, 247, 0.08), transparent 55%),
+    #060b13;
+}
+
+.navbar {
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #1e293b;
+}
+
+.navbar__title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.navbar__logo {
+  height: 30px;
+  width: 30px;
+}
+
+.footer {
+  border-top: 1px solid #1e293b;
+}
+
+.menu {
+  padding: 1rem 0.75rem !important;
+}
+
+.menu__link {
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.menu__link--active {
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.markdown h1:first-child {
+  font-size: 2.4rem;
+  letter-spacing: -0.035em;
+}
+
+.markdown h2 {
+  border-top: 1px solid #1e293b;
+  padding-top: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.markdown table {
+  display: table;
+  width: 100%;
+  font-size: 0.85rem;
+}
+
+.markdown table th {
+  background: #0b1220;
+}
+
+.markdown code {
+  border: 1px solid #1e293b;
+  background: #0b1220;
+}
+
+.theme-doc-markdown a:not(.hash-link) {
+  text-decoration-color: rgba(56, 189, 248, 0.45);
+  text-underline-offset: 3px;
+}
+
+.pagination-nav__link {
+  border-color: #1e293b;
+  background: #0b1220;
+}
+
+.theme-code-block {
+  border: 1px solid #1e293b;
+}
+
+.admonition {
+  border-radius: 0.65rem;
+}

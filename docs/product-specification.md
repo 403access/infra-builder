@@ -80,7 +80,7 @@ Global shell: left rail navigation, top bar with breadcrumbs and project switche
 
 | ID | Requirement | Priority | Acceptance criteria |
 | --- | --- | --- | --- |
-| SIM-01 | Run simulation from toolbar | P0 | Returns in <1 s locally; loading state; errors surfaced |
+| SIM-01 | Run simulation from toolbar | P0 | Returns in under 1 s locally; loading state; errors surfaced |
 | SIM-02 | Readiness score | P0 | 0–100 gauge with error/warning breakdown |
 | SIM-03 | Diagnostics list | P0 | Severity, message, node link, remediation; filter by severity |
 | SIM-04 | Timeline | P1 | Shows structure, plugin checks, ports, resources, backups |
@@ -250,13 +250,13 @@ Global shell: left rail navigation, top bar with breadcrumbs and project switche
 
 | Situation | Copy |
 | --- | --- |
-| Missing required field | “{Label} is required. This value is used in generated configuration.” |
+| Missing required field | `"{Label} is required. This value is used in generated configuration."` |
 | Invalid port | “Ports must be between 1 and 65535.” |
-| Port conflict | “Host port 8080 is already used by {service}. Change one of the published ports.” |
-| Unknown component | “This component's plugin is disabled. Enable {plugin} or remove the node.” |
-| Compile blocked | “Fix {n} error(s) before compiling. Warnings do not block artifacts.” |
+| Port conflict | `"Host port 8080 is already used by {service}. Change one of the published ports."` |
+| Unknown component | `"This component's plugin is disabled. Enable {plugin} or remove the node."` |
+| Compile blocked | `"Fix {n} error(s) before compiling. Warnings do not block artifacts."` |
 | No backup | “Your database has no backup policy. Add rsync or restic before going live.” |
-| Live mode | “Live mode can execute commands on {host}. Only enable it for hosts you own.” |
+| Live mode | `"Live mode can execute commands on {host}. Only enable it for hosts you own."` |
 | Offline instance | “No recent telemetry. Check the host and SSH connectivity.” |
 
 ## 9. Non-functional requirements
