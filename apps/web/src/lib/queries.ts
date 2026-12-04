@@ -13,6 +13,7 @@ export const queryKeys = {
   audits: (projectId: string) => ['audits', projectId] as const,
   audit: (runId: string) => ['audit', runId] as const,
   backups: (projectId: string) => ['backups', projectId] as const,
+  systemInfo: (id: string) => ['instances', id, 'system-info'] as const,
 };
 
 export function useProjects() {
@@ -99,5 +100,56 @@ export function useInstances(projectId?: string) {
   return useQuery({
     queryKey: queryKeys.instances(projectId),
     queryFn: async () => (await api.listInstances(projectId)).instances,
+  });
+}
+
+export function useInstance(id: string | undefined) {
+  return useQuery({
+    queryKey: queryKeys.instance(id ?? ''),
+    queryFn: () => api.getInstance(id!),
+    enabled: Boolean(id),
+  });
+}
+
+export function useCreateInstance() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: Parameters<typeof api.createInstance>[0]) => api.createInstance(input),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['instances'] }),
+  });
+}
+
+export function useDeleteInstance() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api.deleteInstance(id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['instances'] }),
+  });
+}
+
+export function useInstanceAction(instanceId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: Parameters<typeof api.runAction>[1]) => api.runAction(instanceId, input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.instance(instanceId) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.activity(instanceId) });
+      queryClient.invalidateQueries({ queryKey: ['instances'] });
+    },
+  });
+}
+
+export function useActivity(instanceId?: string) {
+  return useQuery({
+    queryKey: queryKeys.activity(instanceId),
+    queryFn: async () => (await api.activity(instanceId)).activity,
+  });
+}
+
+export function useSystemInfo(instanceId: string) {
+  return useQuery({
+    queryKey: queryKeys.systemInfo(instanceId),
+    queryFn: () => api.systemInfo(instanceId),
+    retry: 0,
   });
 }
