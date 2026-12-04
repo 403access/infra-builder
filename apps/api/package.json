@@ -15,6 +15,7 @@
     "@infra-builder/api-client": "workspace:*",
     "@infra-builder/core": "workspace:*",
     "@infra-builder/db": "workspace:*",
+    "@infra-builder/plugin-docker-compose": "workspace:*",
     "drizzle-orm": "^0.38.3",
     "zod": "^3.24.1"
   },
