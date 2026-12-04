@@ -422,3 +422,152 @@ export interface AuditRunRecord {
   findings: AuditFinding[];
   createdAt: string;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Infrastructure discovery & drift                                           */
+/* -------------------------------------------------------------------------- */
+
+export type DiscoveredState =
+  | 'running'
+  | 'exited'
+  | 'restarting'
+  | 'paused'
+  | 'created'
+  | 'dead'
+  | 'unknown';
+
+export interface DiscoveredPort {
+  /** Published host port, when the container port is exposed on the host. */
+  host?: number;
+  container: number;
+  protocol: 'tcp' | 'udp';
+  address?: string;
+}
+
+export interface DiscoveredContainer {
+  id: string;
+  /** Runtime container name, e.g. `coolify-gitea-1`. */
+  name: string;
+  /** Compose service name when labels are available, otherwise a name heuristic. */
+  service: string;
+  /** Compose project, when labels are available. */
+  project?: string;
+  image: string;
+  state: DiscoveredState;
+  status?: string;
+  health?: 'healthy' | 'unhealthy' | 'starting' | 'none';
+  ports: DiscoveredPort[];
+  networks: string[];
+  volumes: string[];
+  labels?: Record<string, string>;
+}
+
+export interface DiscoveredNetwork {
+  id?: string;
+  name: string;
+  driver: string;
+  scope?: string;
+  internal?: boolean;
+}
+
+export interface DiscoveredVolume {
+  name: string;
+  driver: string;
+  mountpoint?: string;
+}
+
+export interface DiscoveredInfrastructure {
+  host?: string;
+  source: 'ssh' | 'simulated';
+  collectedAt: string;
+  containers: DiscoveredContainer[];
+  networks: DiscoveredNetwork[];
+  volumes: DiscoveredVolume[];
+  /** Non-fatal command failures (for example Docker not installed or no permission). */
+  errors?: string[];
+}
+
+export interface ConfiguredPort {
+  host: number;
+  container: number;
+  protocol: 'tcp' | 'udp';
+}
+
+/**
+ * A service that the configured graph says should be running. Derived from the
+ * Docker Compose component types, so discovery can compare like for like.
+ */
+export interface ConfiguredService {
+  nodeId: string;
+  name: string;
+  label: string;
+  type: string;
+  image: string;
+  ports: ConfiguredPort[];
+}
+
+export type DriftKind =
+  | 'missing'
+  | 'unexpected'
+  | 'image'
+  | 'state'
+  | 'port'
+  | 'network'
+  | 'volume';
+
+export type DriftSeverity = 'critical' | 'high' | 'medium' | 'low' | 'info';
+
+export interface DriftChange {
+  id: string;
+  kind: DriftKind;
+  severity: DriftSeverity;
+  title: string;
+  detail: string;
+  nodeId?: string;
+  configured?: JsonValue;
+  observed?: JsonValue;
+  remediation?: string;
+}
+
+export interface DriftMatch {
+  nodeId: string;
+  configuredName: string;
+  observedName: string;
+  observedService: string;
+  observedImage: string;
+}
+
+export interface DriftSummary {
+  configured: number;
+  discovered: number;
+  matched: number;
+  missing: number;
+  unexpected: number;
+  changed: number;
+  networksConfigured: number;
+  networksMissing: number;
+  volumesConfigured: number;
+  volumesMissing: number;
+  critical: number;
+  high: number;
+  medium: number;
+  low: number;
+}
+
+export interface DriftReport {
+  host?: string;
+  source: 'ssh' | 'simulated';
+  collectedAt: string;
+  score: number;
+  inSync: boolean;
+  summary: DriftSummary;
+  changes: DriftChange[];
+  matches: DriftMatch[];
+  configuredServices: ConfiguredService[];
+  discovered: {
+    containers: number;
+    networks: number;
+    volumes: number;
+  };
+  errors?: string[];
+}
