@@ -8,6 +8,9 @@ import { errorResponse, json, notFound, withCors } from './http';
 import { loadPlugins } from './plugins';
 import { registerProjectRoutes } from './routes/projects';
 import { registerInstanceRoutes } from './routes/instances';
+import { registerSystemInfoRoutes } from './routes/system-info';
+import { registerAuditRoutes } from './routes/audits';
+import { registerBackupRoutes } from './routes/backups';
 
 export function createApp(options: AppOptions = {}): AppInstance {
   let db: AppDatabase;
@@ -42,6 +45,9 @@ export function createApp(options: AppOptions = {}): AppInstance {
   registerMetaRoutes(router, ctx);
   registerProjectRoutes(router, ctx);
   registerInstanceRoutes(router, ctx);
+  registerSystemInfoRoutes(router, ctx);
+  registerAuditRoutes(router, ctx);
+  registerBackupRoutes(router, ctx);
 
   return {
     ctx,

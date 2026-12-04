@@ -257,6 +257,30 @@ export function runnerFor(instance: InstanceDto, exec?: ExecFn): Runner {
   return instance.mode === 'live' ? new SshDockerRunner(exec) : new SimulatedRunner();
 }
 
+/**
+ * Builds a read-only command executor for a live instance. Returns undefined
+ * for simulated instances so collectors use deterministic fixtures.
+ */
+export function remoteExec(
+  instance: InstanceDto,
+  exec: ExecFn = defaultExec,
+): ((args: string[], timeoutMs?: number) => Promise<ExecResult>) | undefined {
+  if (instance.mode !== 'live') return undefined;
+  const connection = instance.detail?.connection as Record<string, unknown> | undefined;
+  if (connection?.strategy !== 'ssh' || !instance.host) {
+    return async () => ({ code: 1, stdout: '', stderr: 'Live instance is not configured for SSH.' });
+  }
+  const user = typeof connection.user === 'string' ? connection.user : 'root';
+  const port = typeof connection.port === 'number' ? String(connection.port) : '22';
+  const identity = typeof connection.identityFile === 'string' ? connection.identityFile : undefined;
+  return (args, timeoutMs = 10_000) => {
+    const sshArgs = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=5', '-p', port];
+    if (identity) sshArgs.push('-i', identity);
+    sshArgs.push(`${user}@${instance.host}`, ...args);
+    return exec(sshArgs, timeoutMs);
+  };
+}
+
 export async function defaultExec(args: string[], timeoutMs: number): Promise<ExecResult> {
   const process = Bun.spawn(args, { stdout: 'pipe', stderr: 'pipe' });
   let timedOut = false;
