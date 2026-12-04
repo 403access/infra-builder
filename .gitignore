@@ -1,0 +1,46 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# builds
+dist/
+build/
+site/
+.docusaurus/
+*.tsbuildinfo
+
+# runtime data
+data/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+apps/api/data/
+apps/e2e/.auth/
+playwright-report/
+test-results/
+coverage/
+
+# env & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# logs
+*.log
+npm-debug.log*
+bun-debug.log*
+
+# GH pages build output
+apps/docs/build/
+apps/marketing/dist/
+apps/web/dist/

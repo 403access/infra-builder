@@ -1,0 +1,52 @@
+{
+  "name": "infra-builder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plugin-driven infrastructure builder: design, simulate, compile, deploy and audit infrastructure from a visual canvas.",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "packages/plugins/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"bun run dev:api\" \"bun run dev:web\"",
+    "dev:api": "bun run --cwd apps/api dev",
+    "dev:web": "bun run --cwd apps/web dev",
+    "dev:marketing": "bun run --cwd apps/marketing dev",
+    "dev:docs": "bun run --cwd apps/docs start",
+    "build": "bun run build:web && bun run build:marketing && bun run build:docs",
+    "build:web": "bun run --cwd apps/web build",
+    "build:marketing": "bun run --cwd apps/marketing build",
+    "build:docs": "bun run --cwd apps/docs build",
+    "build:site": "bun run scripts/build-site.ts",
+    "preview": "bun run scripts/serve-site.ts",
+    "test": "bun run test:unit && bun run test:e2e",
+    "test:unit": "bun test packages apps/api && bun run --cwd apps/web test",
+    "test:packages": "bun test packages",
+    "test:api": "bun test apps/api",
+    "test:web": "bun run --cwd apps/web test",
+    "test:e2e": "bun run --cwd apps/e2e test",
+    "typecheck": "bun run scripts/typecheck.ts",
+    "lint": "bun run scripts/lint.ts",
+    "db:migrate": "bun run --cwd packages/db migrate",
+    "db:seed": "bun run --cwd packages/db seed",
+    "db:reset": "bun run --cwd packages/db reset",
+    "plugins:list": "bun run scripts/list-plugins.ts",
+    "pr:create": "bun run scripts/pr.ts create",
+    "pr:merge": "bun run scripts/pr.ts merge",
+    "github:pages": "bun run build:site"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "bun": ">=1.2.0",
+    "node": ">=20"
+  }
+}
