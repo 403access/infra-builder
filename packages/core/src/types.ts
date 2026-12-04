@@ -360,6 +360,12 @@ export interface InstanceTarget {
 export interface CollectContext {
   target?: InstanceTarget;
   project?: ProjectSnapshot;
+  /** Read-only command executor supplied by the API for live targets. */
+  run?: (args: string[], timeoutMs?: number) => Promise<{
+    code: number;
+    stdout: string;
+    stderr: string;
+  }>;
 }
 
 export interface Collector {
